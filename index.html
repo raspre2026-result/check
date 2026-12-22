@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RAS Junction Mock Test Result – Demo</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:560px;margin:0 auto;padding:24px 16px;background:#fff;color:#000;font:17px/1.6 system-ui,"Noto Sans Devanagari",sans-serif}
+.note{border:1px solid #000;padding:10px 12px;font-weight:600}
+h1{font-size:26px;line-height:1.3;margin:28px 0 8px}
+form{display:flex;gap:8px;margin:24px 0;flex-wrap:wrap}
+label{width:100%;font-weight:600}
+input,button{font:inherit;padding:10px 12px;border:1px solid #000;border-radius:0;background:#fff;color:#000}
+input{flex:1 1 200px;min-width:0}
+button{padding:10px 24px;cursor:pointer}
+:focus-visible{outline:2px solid #000;outline-offset:2px}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-weight:700;padding:0 0 8px}
+th,td{text-align:left;padding:10px;border:1px solid #000;overflow-wrap:anywhere}
+th{width:42%;font-weight:500}
+</style>
+</head>
+<body>
+<div class="note">Demo: sabhi students farzi hain. Yeh coaching ka mock test hai, RPSC ka result nahi.</div>
+<main>
+<h1>RAS Junction Mock Test Result</h1>
+<p>Mock Test 1. Demo ke liye MT-101, MT-102 ya MT-103 dalen.</p>
+<form id="f">
+<label for="r">Mock Test Roll No.</label>
+<input id="r" autocomplete="off" placeholder="MT-101" maxlength="10" required>
+<button>Search</button>
+</form>
+<div id="out" role="status"></div>
+</main>
+<script>
+const heads=['Mock Test Roll No.','Enrollment No.','Name','Father Name','Mock Test Marks'];
+const students=[
+  ['MT-101','DEMO-001','Student A','Father A','118 / 200'],
+  ['MT-102','DEMO-002','Student B','Father B','96 / 200'],
+  ['MT-103','DEMO-003','Student C','Father C','131 / 200']
+];
+const out=document.getElementById('out');
+document.getElementById('f').onsubmit=e=>{
+  e.preventDefault();
+  const no=document.getElementById('r').value.trim().toUpperCase();
+  const s=students.find(x=>x[0]===no);
+  if(!s){out.textContent='Yeh mock test roll no. nahi mila. MT-101 jaisa number dalen.';return}
+  const t=document.createElement('table');
+  t.createCaption().textContent='Coaching Mock Test 1 (RPSC result nahi)';
+  heads.forEach((h,i)=>{
+    const row=t.insertRow(),th=document.createElement('th');
+    th.scope='row';th.textContent=h;row.append(th);
+    row.insertCell().textContent=s[i];
+  });
+  out.replaceChildren(t);
+};
+</script>
+</body>
+</html>
